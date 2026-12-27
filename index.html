@@ -13,7 +13,7 @@
 #loading img{width:min(68vw,300px)}
 #loading button{min-height:46px;padding:0 22px;background:#d9312a;color:white;font:700 15px system-ui}
 </style>
-<link id="skin" rel="stylesheet" href="game.css?v=39" onload="this.dataset.state='ok'" onerror="if(!this.dataset.state){this.dataset.state='retry';this.href+='&amp;retry=1'}else this.dataset.state='error'">
+<link id="skin" rel="stylesheet" href="game.css?v=40" onload="this.dataset.state='ok'" onerror="if(!this.dataset.state){this.dataset.state='retry';this.href+='&amp;retry=1'}else this.dataset.state='error'">
 <script>
 // Share the exact requests with the loader, including when WebKit has no
 // finished cache entry yet. Consume errors only when the loader takes over.
@@ -115,5 +115,5 @@ function retryGame(script){
  document.body.append(next)
 }
 </script>
-<script defer fetchpriority="high" src="ring.js?v=39" onerror="retryGame(this)"></script>
+<script defer fetchpriority="high" src="ring.js?v=40" onerror="retryGame(this)"></script>
 </body></html>
