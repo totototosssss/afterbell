@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#101626">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="夕暮れの東京、屋上のリング。スマホで遊べる一人称3Dボクシング。友達とのオンライン対戦、CPU戦、スパーリング。">
+<title>AFTERBELL — Rooftop Boxing</title>
+<link rel="icon" href="mark.svg"><link rel="preload" as="font" href="anton.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="game.css">
+</head>
+<body data-scene="home">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="silence" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 18h4m4 0h10M3 12h10m4 0h4"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-4v12l-6-4"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="network" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M3 12h18M12 2q-9 10 0 20 9-10 0-20Z"/></symbol>
+<symbol id="glove" viewBox="0 0 24 24"><path d="M7 18c-1-2-4-3-4-6V8c0-2 3-2 4 0V6c0-3 2-4 7-4 4 0 7 1 7 5v4q0 3-3 7m-11 0h11v4H7Zm0-10v4l3 2"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v4q0 8-6 8T6 7ZM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v5m-5 1h10"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 5Q7 2 2 4v15q6-2 10 1 4-3 10-1V4q-5-2-10 1v15"/></symbol>
+</defs></svg>
+<canvas id="world"></canvas><div id="shade"></div><div id="hitFx"></div>
+<div id="brand"><img alt="" src="mark.svg"><span>AFTERBELL</span></div>
+<nav id="tools">
+ <button data-act="sound" aria-label="サウンド"><svg><use id="speaker" href="#volume"/></svg></button>
+ <button data-act="prefs" aria-label="設定"><svg><use href="#tune"/></svg></button>
+</nav>
+<main id="home">
+ <header><h1><img src="afterbell.svg" alt="AFTERBELL"></h1>
+ <div class="sub"><i></i>ROOFTOP BOXING<span></span>TOKYO</div></header>
+ <section class="menu">
+  <button class="bar red" data-act="online"><svg><use href="#network"/></svg>オンライン対戦<small>1 ON 1</small></button>
+  <button class="bar paper" data-act="cpu"><svg><use href="#glove"/></svg>CPU対戦<small>SOLO</small></button>
+  <div class="links"><button data-act="training">自由練習</button><button data-act="how">遊び方</button><button data-act="stats">戦績</button></div>
+ </section>
+</main>
+<main id="select" hidden>
+ <button class="back" data-act="home">‹　戻る</button>
+ <div id="startPlace"></div><div id="playerTitle"></div>
+ <section id="options"></section>
+</main>
+<section id="hud" hidden>
+ <div id="meters"></div>
+ <div id="signal"></div><div id="playTools">
+  <button id="taunt" data-act="taunt">挑発</button>
+  <button data-act="camera" aria-label="視点切替"><svg><use href="#camera"/></svg></button>
+  <button data-act="pause" aria-label="試合メニュー"><svg><use id="pauseIcon" href="#pause"/></svg></button>
+ </div>
+ <div id="zone" hidden><i id="bearing">↑</i><b id="grace"></b><em id="fade"></em></div><div id="guide"></div><div id="call"></div><div id="pop"></div>
+ <div id="trainer" hidden></div>
+ <div id="touch">
+  <button id="echo" data-move="echo">影打ち</button>
+  <div id="motion">
+   <button class="special" data-move="dash"><svg viewBox="0 0 24 24"><path d="M3 4L11 12L3 20M12 4L20 12L12 20"/></svg>回避</button>
+   <div id="pad"><div id="stick"><i></i><i></i><i></i><i></i><b></b></div></div>
+  </div>
+  <div id="strikes">
+   <button data-move="hook">フック</button><button data-move="upper">アッパー</button>
+   <button data-move="jab">ジャブ</button><button data-move="cross">右直</button>
+   <button data-move="guard"><svg viewBox="0 0 24 24"><path d="M4 5 12 2 20 5V12Q19 18 12 22Q5 18 4 12Z"/></svg>ガード</button>
+  </div>
+ </div>
+ <div id="keys"><kbd>E</kbd> 影打ち　<kbd>WASD</kbd> 移動　<kbd>J</kbd> ジャブ　<kbd>K</kbd> 右直　<kbd>U</kbd> フック　<kbd>I</kbd> アッパー　<kbd>Space</kbd> ガード　<kbd>Shift</kbd> ボディ　<kbd>L</kbd> 回避　<kbd>F</kbd> フェイント</div>
+</section>
+<div id="overlay" hidden><section id="dialog" role="dialog" aria-modal="true"></section></div>
+<section id="replay" hidden><b>REPLAY</b><div id="seek"><i></i></div><button data-act="closeReplay">‹　戻る</button></section>
+<div id="toast" hidden></div>
+<div id="loading"><img src="mark.svg" alt=""><strong>AFTERBELL</strong><div><i></i></div><p>リングを準備中</p></div>
+<script defer src="ring.js"></script>
+</body></html>
