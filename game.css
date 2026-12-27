@@ -374,3 +374,15 @@ body{--red:#ff5041;--cream:#fffaf1;--ink:#0a1220;--gold:#ffba82}
 @media(max-aspect-ratio:8/9) and (max-width:425px){
  #playTools #taunt{position:absolute;right:0;top:46px}
 }
+.headline{opacity:0;position:absolute;top:28%;left:max(var(--l),5%);pointer-events:none;transform-origin:left center;transform:skew(-12deg) rotate(-4deg);font:clamp(20px,min(6.7vw,6.5vh),56px)/1.08 var(--F);filter:drop-shadow(0 2px 3px #04081eca)}
+.headline b{display:block;letter-spacing:.015em;font-weight:400;color:#fffdf5;text-shadow:0 .065em #0c1225}
+.headline em{display:inline-block;font-size:.56em;color:#0b1220;background:var(--callColor);font-style:normal;letter-spacing:.065em;padding:.16em .5em;margin-top:.27em;border-left:4px solid white}
+.headline.fire{animation:stamp .87s ease-out both}
+@keyframes stamp{0%{opacity:0;transform:translateX(-20px) skew(-12deg) scale(1.42)}8%,72%{opacity:1}14%,74%{transform:skew(-12deg) rotate(-4deg)}100%{opacity:0;transform:skew(-12deg) rotate(-4deg) translateX(7px) translateY(-9px)}}
+.marks{position:absolute;inset:-8%;opacity:0;pointer-events:none}
+.marks svg{width:100%;height:100%;stroke:none;fill:currentColor}
+.marks.crack{animation:pulseMarks .21s ease-out both}
+@keyframes pulseMarks{0%{opacity:0;transform:scale(.75)}16%{opacity:.71}100%{opacity:0;transform:scale(1.23)}}
+.headline.quiet.fire{animation:remark .68s linear both}
+@media(prefers-reduced-motion:reduce){.marks.crack{display:none}.headline.fire{animation:remark .68s linear both}}
+@media(orientation:landscape) and (max-height:520px){.headline{left:15%;top:30%}}
