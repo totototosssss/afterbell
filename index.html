@@ -8,7 +8,7 @@
 <meta name="description" content="夕暮れの東京、屋上のリング。スマホで遊べる一人称3Dボクシング。友達とのオンライン対戦、CPU戦、スパーリング。">
 <title>AFTERBELL — Rooftop Boxing</title>
 <link rel="icon" href="mark.svg"><link rel="preload" as="font" href="anton.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="game.css?v=29">
+<link rel="stylesheet" href="game.css?v=33">
 </head>
 <body data-scene="home">
 <svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
@@ -68,9 +68,12 @@
  </div>
  <div id="keys"><kbd>E</kbd> 影打ち　<kbd>WASD</kbd> 移動　<kbd>J</kbd> ジャブ　<kbd>K</kbd> 右直　<kbd>U</kbd> フック　<kbd>I</kbd> アッパー　<kbd>Space</kbd> ガード　<kbd>Shift</kbd> ボディ　<kbd>L</kbd> 回避　<kbd>F</kbd> フェイント</div>
 </section>
+<button id="decision" type="button" data-act="scorecard" aria-label="試合結果を見る" hidden>
+ <span class="finishCopy"><span id="finishFlag"></span><strong id="finishName"></strong><span id="finishType"></span></span>
+</button>
 <div id="overlay" hidden><section id="dialog" role="dialog" aria-modal="true"></section></div>
 <section id="replay" hidden>
- <div><b>REPLAY</b><button data-act="closeReplay">‹　戻る</button></div>
+ <div><b>REPLAY</b><button data-act="lens"><svg><use href="#camera"/></svg><span>リング側</span> ›</button><button data-act="closeReplay">‹　戻る</button></div>
  <div id="deck">
   <button data-act="roll" aria-label="一時停止">Ⅱ</button>
   <div id="seek" role="slider" aria-label="再生位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i></div>
@@ -80,5 +83,5 @@
 <div id="linkState" role="status" hidden></div>
 <div id="toast" hidden></div>
 <div id="loading"><img src="mark.svg" alt=""><strong>AFTERBELL</strong><div><i></i></div><p>リングを準備中</p></div>
-<script defer src="ring.js?v=29"></script>
+<script defer src="ring.js?v=33"></script>
 </body></html>
