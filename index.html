@@ -8,7 +8,22 @@
 <meta name="description" content="夕暮れの東京、屋上のリング。スマホで遊べる一人称3Dボクシング。友達とのオンライン対戦、CPU戦、スパーリング。">
 <title>AFTERBELL — Rooftop Boxing</title>
 <link rel="icon" href="mark.svg"><link rel="preload" as="font" href="anton.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="game.css?v=36">
+<style>
+#loading:not([hidden]){position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;background-color:#0a111f;color:#fff6e2}
+#loading img{width:min(68vw,300px)}
+#loading button{min-height:46px;padding:0 22px;background:#d9312a;color:white;font:700 15px system-ui}
+</style>
+<link id="skin" rel="stylesheet" href="game.css?v=39" onload="this.dataset.state='ok'" onerror="if(!this.dataset.state){this.dataset.state='retry';this.href+='&amp;retry=1'}else this.dataset.state='error'">
+<script>
+// Share the exact requests with the loader, including when WebKit has no
+// finished cache entry yet. Consume errors only when the loader takes over.
+window.ringFiles=new Map()
+for(const name of ['arena.glb','boxer.glb','arena_canvas.webp','arena_sky.webp']){
+ const controller=new AbortController(),path='./'+name
+ const response=fetch(path,{signal:controller.signal}).catch(()=>null)
+ window.ringFiles.set(path,{controller,response})
+}
+</script>
 </head>
 <body data-scene="home">
 <svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
@@ -48,7 +63,7 @@
  <div id="meters"></div>
  <div id="signal"></div><div id="playTools">
   <button id="taunt" data-act="taunt">挑発</button>
-  <button data-act="camera" aria-label="視点切替"><svg><use href="#camera"/></svg></button>
+  <button id="viewSwitch" data-act="camera" aria-label="視点切替"><svg><use href="#camera"/></svg></button>
   <button data-act="pause" aria-label="試合メニュー"><svg><use id="pauseIcon" href="#pause"/></svg></button>
  </div>
  <div id="zone" hidden><i id="bearing">↑</i><b id="grace"></b><em id="fade"></em></div><div id="guide"></div><div id="call"></div><div id="pop"></div>
@@ -73,15 +88,32 @@
 </button>
 <div id="overlay" hidden><section id="dialog" role="dialog" aria-modal="true"></section></div>
 <section id="replay" hidden>
- <div><b>REPLAY</b><button data-act="lens"><svg><use href="#camera"/></svg><span>リング側</span> ›</button><button data-act="closeReplay">‹　戻る</button></div>
+ <div><button id="cut" data-act="cut" aria-label="次のハイライト">REPLAY</button><button data-act="lens"><svg><use href="#camera"/></svg><span>リング側</span> ›</button><button data-act="closeReplay">‹　戻る</button></div>
+ <button id="branch" data-act="branch">ここから練習</button>
  <div id="deck">
   <button data-act="roll" aria-label="一時停止">Ⅱ</button>
-  <div id="seek" role="slider" aria-label="再生位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i></div>
+  <div id="seek" role="slider" aria-label="再生位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i><span hidden></span></div>
   <button data-act="speed">AUTO</button>
  </div>
 </section>
 <div id="linkState" role="status" hidden></div>
-<div id="toast" hidden></div>
-<div id="loading"><img src="mark.svg" alt=""><strong>AFTERBELL</strong><div><i></i></div><p>リングを準備中</p></div>
-<script defer src="ring.js?v=36"></script>
+<div id="toast" role="status" hidden></div>
+<div id="loading">
+ <img src="afterbell.svg" alt="AFTERBELL">
+ <div id="loadBar" role="progressbar" aria-label="準備" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+ <p id="loadNote" role="status">リングを準備中</p>
+ <button id="reload" hidden onclick="location.reload()">再読み込み</button>
+</div>
+<script>
+function retryGame(script){
+ const next=document.createElement('script')
+ next.src=script.src+'&retry=1'
+ next.onerror=function(){
+  document.getElementById('loadNote').textContent='接続を確認して、もう一度お試しください'
+  document.getElementById('reload').hidden=false
+ }
+ document.body.append(next)
+}
+</script>
+<script defer fetchpriority="high" src="ring.js?v=39" onerror="retryGame(this)"></script>
 </body></html>
